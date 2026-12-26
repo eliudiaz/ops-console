@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1240" viewBox="0 0 1680 1240" role="img" aria-labelledby="title desc">
+  <title id="title">Ops Console HITL approval and streaming MCP chat lifecycle</title>
+  <desc id="desc">Ops Console HITL approval and streaming MCP chat lifecycle</desc>
+  <rect x="0" y="0" width="1680" height="1240" fill="#FFFFFF"/>
+  <rect x="12" y="12" width="1656" height="1216" rx="10" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="2"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#545B64"/>
+    </marker>
+  </defs>
+  <rect x="32" y="32" width="1616" height="88" rx="8" fill="#232F3E" stroke="#232F3E" stroke-width="0"/>
+  <text x="56" y="70" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start">HITL Approval and Streaming MCP Chat Lifecycle</text>
+  <text x="56" y="98" fill="#D5DBDB" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Operator actions stay in the browser; secrets and run mutations stay on the Next.js server</text>
+  <rect x="32" y="144" width="792" height="900" rx="10" fill="#FFF7E6" stroke="#D97706" stroke-width="2"/>
+  <rect x="32" y="144" width="792" height="44" rx="10" fill="#D97706" stroke="#D97706" stroke-width="0"/>
+  <rect x="32" y="172" width="792" height="16" rx="0" fill="#D97706" stroke="#D97706" stroke-width="0"/>
+  <text x="52" y="173" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">A   Human-in-the-loop approval</text>
+  <rect x="856" y="144" width="792" height="900" rx="10" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+  <rect x="856" y="144" width="792" height="44" rx="10" fill="#047857" stroke="#047857" stroke-width="0"/>
+  <rect x="856" y="172" width="792" height="16" rx="0" fill="#047857" stroke="#047857" stroke-width="0"/>
+  <text x="876" y="173" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">B   Streaming Ops Chat</text>
+  <rect x="56" y="208" width="744" height="84" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+  <circle cx="84" cy="250.0" r="13" fill="#D97706"/>
+  <text x="84" y="255.0" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">1</text>
+  <text x="112" y="242" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Operator opens /runs/run-aks-checkout-prod</text>
+  <text x="112" y="266" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Run Detail polls GET /api/runs/:id every 1s</text>
+  <line x1="428" y1="292" x2="428" y2="328" stroke="#D97706" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="56" y="328" width="744" height="84" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+  <circle cx="84" cy="370.0" r="13" fill="#D97706"/>
+  <text x="84" y="375.0" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">2</text>
+  <text x="112" y="362" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">UI shows waiting human_approval step</text>
+  <text x="112" y="386" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Approve and Reject render only for awaiting_approval</text>
+  <line x1="428" y1="412" x2="428" y2="436" stroke="#D97706" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="236" y1="436" x2="620" y2="436" stroke="#D97706" stroke-width="2"/>
+  <line x1="236" y1="436" x2="236" y2="456" stroke="#D97706" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="620" y1="436" x2="620" y2="456" stroke="#D97706" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="56" y="456" width="360" height="112" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+  <circle cx="84" cy="512" r="13" fill="#D97706"/>
+  <text x="84" y="517" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">3</text>
+  <text x="112" y="496" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Approve POST</text>
+  <text x="112" y="518" fill="#545B64" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" text-anchor="start">/api/runs/:id/approve</text>
+  <text x="112" y="540" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Optional comment ≤ 500</text>
+  <rect x="440" y="456" width="360" height="112" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+  <circle cx="468" cy="512" r="13" fill="#D97706"/>
+  <text x="468" y="517" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">4</text>
+  <text x="496" y="496" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Reject POST</text>
+  <text x="496" y="518" fill="#545B64" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" text-anchor="start">/api/runs/:id/reject</text>
+  <text x="496" y="540" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Reason 4–500 chars</text>
+  <line x1="236" y1="568" x2="236" y2="592" stroke="#D97706" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="620" y1="568" x2="620" y2="592" stroke="#D97706" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="236" y1="592" x2="620" y2="592" stroke="#D97706" stroke-width="2"/>
+  <line x1="428" y1="592" x2="428" y2="616" stroke="#D97706" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="56" y="616" width="744" height="84" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+  <circle cx="84" cy="658.0" r="13" fill="#D97706"/>
+  <text x="84" y="663.0" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">5</text>
+  <text x="112" y="650" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Engine requires awaiting_approval</text>
+  <text x="112" y="674" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Else 409. Approve → applying. Reject → rejected; apply/verify skipped</text>
+  <line x1="428" y1="700" x2="428" y2="736" stroke="#D97706" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="56" y="736" width="744" height="84" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+  <circle cx="84" cy="778.0" r="13" fill="#D97706"/>
+  <text x="84" y="783.0" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">6</text>
+  <text x="112" y="770" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Approve path hydrates by approvedAt</text>
+  <text x="112" y="794" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">≥2.5s verifying; ≥5.0s succeeded. Rejected runs stay terminal</text>
+  <line x1="428" y1="820" x2="428" y2="856" stroke="#D97706" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="56" y="856" width="744" height="84" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+  <circle cx="84" cy="898.0" r="13" fill="#D97706"/>
+  <text x="84" y="903.0" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">7</text>
+  <text x="112" y="890" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Store writes JSONB run document</text>
+  <text x="112" y="914" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Postgres if DATABASE_URL else PGlite</text>
+  <rect x="880" y="208" width="744" height="84" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="1.4"/>
+  <circle cx="908" cy="250.0" r="13" fill="#047857"/>
+  <text x="908" y="255.0" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">8</text>
+  <text x="936" y="242" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Chat page loads GET /api/mcp/tools</text>
+  <text x="936" y="266" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Sidebar lists provider mock or gateway</text>
+  <line x1="1252" y1="292" x2="1252" y2="320" stroke="#047857" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="880" y="328" width="744" height="84" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="1.4"/>
+  <circle cx="908" cy="370.0" r="13" fill="#047857"/>
+  <text x="908" y="375.0" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">9</text>
+  <text x="936" y="362" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Operator submits POST /api/chat</text>
+  <text x="936" y="386" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Zod: 1–40 messages, content ≤ 4000</text>
+  <line x1="1252" y1="412" x2="1252" y2="440" stroke="#047857" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="880" y="448" width="744" height="84" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="1.4"/>
+  <circle cx="908" cy="490.0" r="13" fill="#047857"/>
+  <text x="908" y="495.0" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">10</text>
+  <text x="936" y="482" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">BFF opens text/event-stream</text>
+  <text x="936" y="506" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Events: status, tool_start, tool_result, token, done, error</text>
+  <line x1="1252" y1="532" x2="1252" y2="560" stroke="#047857" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="880" y="568" width="744" height="84" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="1.4"/>
+  <circle cx="908" cy="610.0" r="13" fill="#047857"/>
+  <text x="908" y="615.0" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">11</text>
+  <text x="936" y="602" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Planner selects MCP tools</text>
+  <text x="936" y="626" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Run id, approval, policy, SLO, incident, freeze, cloud</text>
+  <line x1="1252" y1="652" x2="1252" y2="680" stroke="#047857" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="880" y="688" width="744" height="84" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="1.4"/>
+  <circle cx="908" cy="730.0" r="13" fill="#047857"/>
+  <text x="908" y="735.0" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">12</text>
+  <text x="936" y="722" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">getMcpClientWithFallback()</text>
+  <text x="936" y="746" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Gateway only if MCP_GATEWAY_URL is set and tools/list works</text>
+  <line x1="1252" y1="772" x2="1252" y2="800" stroke="#047857" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="880" y="808" width="744" height="84" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="1.4"/>
+  <circle cx="908" cy="850.0" r="13" fill="#047857"/>
+  <text x="908" y="855.0" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">13</text>
+  <text x="936" y="842" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Server may attach MCP_GATEWAY_TOKEN</text>
+  <text x="936" y="866" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Bearer header is added only when the token is set</text>
+  <line x1="1252" y1="892" x2="1252" y2="920" stroke="#047857" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="880" y="928" width="744" height="84" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="1.4"/>
+  <circle cx="908" cy="970.0" r="13" fill="#047857"/>
+  <text x="908" y="975.0" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">14</text>
+  <text x="936" y="962" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">UI renders tool JSON then tokens</text>
+  <text x="936" y="986" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Sample-data answers remain available if gateway fails</text>
+  <rect x="32" y="1064" width="1616" height="132" rx="10" fill="#FFF1F2" stroke="#BE123C" stroke-width="2"/>
+  <text x="52" y="1100" fill="#BE123C" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Secret and safety boundary</text>
+  <text x="52" y="1128" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">MCP_GATEWAY_TOKEN and DATABASE_URL are server-only. The browser calls same-origin /api routes.</text>
+  <text x="52" y="1154" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Approve/Reject mutate stored run state only. Chat never receives the gateway token.</text>
+  <text x="52" y="1178" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Failed gateway probes fall back to the mock provider so the demo stays usable.</text>
+</svg>

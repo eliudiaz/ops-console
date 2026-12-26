@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1400" viewBox="0 0 1840 1400" role="img" aria-labelledby="title desc">
+  <title id="title">Ops Console reference architecture</title>
+  <desc id="desc">Ops Console reference architecture</desc>
+  <rect x="0" y="0" width="1840" height="1400" fill="#FFFFFF"/>
+  <rect x="12" y="12" width="1816" height="1376" rx="10" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="2"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#545B64"/>
+    </marker>
+  </defs>
+  <rect x="32" y="32" width="1776" height="92" rx="8" fill="#232F3E" stroke="#232F3E" stroke-width="0"/>
+  <text x="56" y="70" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">Ops Console  ·  Reference Architecture</text>
+  <text x="56" y="100" fill="#D5DBDB" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Next.js App Router BFF for iac-deepagent run review and MCP-backed ops chat</text>
+  <rect x="32" y="148" width="1776" height="236" rx="10" fill="#E8F1FC" stroke="#1A73E8" stroke-width="2"/>
+  <rect x="32" y="148" width="1776" height="40" rx="10" fill="#1B4F9C" stroke="#1B4F9C" stroke-width="0"/>
+  <rect x="32" y="172" width="1776" height="16" rx="0" fill="#1B4F9C" stroke="#1B4F9C" stroke-width="0"/>
+  <text x="52" y="175" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">1   Browser / Operator UI</text>
+  <text x="1680" y="175" fill="#D6E4F7" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="end">src/app  ·  src/components</text>
+  <rect x="56" y="208" width="560" height="152" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="76" y="240" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">Runs Overview</text>
+  <text x="76" y="264" fill="#1A73E8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" text-anchor="start">/</text>
+  <text x="76" y="286" fill="#5F6B7A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" text-anchor="start">src/app/page.tsx</text>
+  <text x="76" y="312" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Filter by status, cloud, and text</text>
+  <text x="76" y="330" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">TanStack Query polls every 2s</text>
+  <text x="76" y="348" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Reset sample data control</text>
+  <rect x="640" y="208" width="560" height="152" rx="8" fill="#FFF7E6" stroke="#D97706" stroke-width="1.5"/>
+  <text x="660" y="240" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">Run Detail &amp; HITL Approval</text>
+  <text x="660" y="264" fill="#1A73E8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" text-anchor="start">/runs/[id]</text>
+  <text x="660" y="286" fill="#5F6B7A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" text-anchor="start">src/app/runs/[id]/page.tsx</text>
+  <text x="660" y="312" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Timeline: plan → policy_review →</text>
+  <text x="660" y="330" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">human_approval → apply → verify</text>
+  <text x="660" y="348" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Approve / Reject with reason</text>
+  <rect x="1224" y="208" width="560" height="152" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="1244" y="240" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">Streaming Ops Chat</text>
+  <text x="1244" y="264" fill="#1A73E8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" text-anchor="start">/chat</text>
+  <text x="1244" y="286" fill="#5F6B7A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" text-anchor="start">src/app/chat/page.tsx</text>
+  <text x="1244" y="312" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">POST /api/chat Server-Sent Events</text>
+  <text x="1244" y="330" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Shows MCP tool calls and JSON</text>
+  <text x="1244" y="348" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">GET /api/mcp/tools catalog</text>
+  <line x1="336" y1="384" x2="336" y2="424" stroke="#545B64" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="336" cy="404" r="13" fill="#1A73E8"/>
+  <text x="336" y="409" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">1</text>
+  <line x1="920" y1="384" x2="920" y2="424" stroke="#545B64" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="920" cy="404" r="13" fill="#D97706"/>
+  <text x="920" y="409" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">2</text>
+  <line x1="1504" y1="384" x2="1504" y2="424" stroke="#545B64" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="1504" cy="404" r="13" fill="#047857"/>
+  <text x="1504" y="409" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">3</text>
+  <rect x="32" y="428" width="1776" height="228" rx="10" fill="#E8F1FC" stroke="#1A73E8" stroke-width="2"/>
+  <rect x="32" y="428" width="1776" height="40" rx="10" fill="#1B4F9C" stroke="#1B4F9C" stroke-width="0"/>
+  <rect x="32" y="452" width="1776" height="16" rx="0" fill="#1B4F9C" stroke="#1B4F9C" stroke-width="0"/>
+  <text x="52" y="455" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">2   Next.js App Router BFF / API Routes</text>
+  <text x="1680" y="455" fill="#D6E4F7" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="end">src/app/api  ·  Zod validation  ·  force-dynamic</text>
+  <rect x="56" y="488" width="328" height="64" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.4"/>
+  <text x="72" y="516" fill="#16191F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="start">GET /api/health</text>
+  <text x="72" y="536" fill="#5F6B7A" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Provider + sampleData flag</text>
+  <rect x="400" y="488" width="328" height="64" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.4"/>
+  <text x="416" y="516" fill="#16191F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="start">GET /api/runs</text>
+  <text x="416" y="536" fill="#5F6B7A" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Filter status, cloud, q</text>
+  <rect x="744" y="488" width="328" height="64" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.4"/>
+  <text x="760" y="516" fill="#16191F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="start">GET /api/runs/[id]</text>
+  <text x="760" y="536" fill="#5F6B7A" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Hydrated run document</text>
+  <rect x="1088" y="488" width="328" height="64" rx="8" fill="#FFF7E6" stroke="#D97706" stroke-width="1.4"/>
+  <text x="1104" y="516" fill="#16191F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="start">POST .../approve</text>
+  <text x="1104" y="536" fill="#5F6B7A" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">409 unless awaiting_approval</text>
+  <rect x="1432" y="488" width="328" height="64" rx="8" fill="#FFF7E6" stroke="#D97706" stroke-width="1.4"/>
+  <text x="1448" y="516" fill="#16191F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="start">POST .../reject</text>
+  <text x="1448" y="536" fill="#5F6B7A" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Reason length 4–500</text>
+  <rect x="56" y="568" width="328" height="64" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="1.4"/>
+  <text x="72" y="596" fill="#16191F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="start">POST /api/chat</text>
+  <text x="72" y="616" fill="#5F6B7A" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">SSE: status, tool, token, done, error</text>
+  <rect x="400" y="568" width="328" height="64" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="1.4"/>
+  <text x="416" y="596" fill="#16191F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="start">GET /api/mcp/tools</text>
+  <text x="416" y="616" fill="#5F6B7A" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Catalog with fallback</text>
+  <rect x="744" y="568" width="328" height="64" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.4"/>
+  <text x="760" y="596" fill="#16191F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="start">POST /api/demo/reset</text>
+  <text x="760" y="616" fill="#5F6B7A" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Reseed eight synthetic runs</text>
+  <rect x="1088" y="568" width="328" height="64" rx="8" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.4"/>
+  <text x="1104" y="596" fill="#16191F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="start">src/lib/api.ts</text>
+  <text x="1104" y="616" fill="#5F6B7A" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Browser fetch helpers</text>
+  <rect x="1432" y="568" width="328" height="64" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="1.4"/>
+  <text x="1448" y="596" fill="#16191F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="start">src/server/chat.ts</text>
+  <text x="1448" y="616" fill="#5F6B7A" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Keyword tool planner</text>
+  <line x1="920" y1="656" x2="920" y2="696" stroke="#545B64" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="920" cy="676" r="13" fill="#232F3E"/>
+  <text x="920" y="681" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">4</text>
+  <rect x="32" y="700" width="1776" height="196" rx="10" fill="#F4F6F8" stroke="#545B64" stroke-width="2"/>
+  <rect x="32" y="700" width="1776" height="40" rx="10" fill="#232F3E" stroke="#232F3E" stroke-width="0"/>
+  <rect x="32" y="724" width="1776" height="16" rx="0" fill="#232F3E" stroke="#232F3E" stroke-width="0"/>
+  <text x="52" y="727" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">3   Domain services</text>
+  <text x="1680" y="727" fill="#D5DBDB" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="end">src/server</text>
+  <rect x="56" y="760" width="560" height="112" rx="8" fill="#FFFFFF" stroke="#545B64" stroke-width="1.4"/>
+  <text x="76" y="788" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Run engine</text>
+  <text x="76" y="812" fill="#5F6B7A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" text-anchor="start">src/server/engine.ts</text>
+  <text x="76" y="836" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Approve → applying; reject → rejected</text>
+  <text x="76" y="856" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Hydrate apply 2.5s, verify 5.0s</text>
+  <rect x="640" y="760" width="560" height="112" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="1.4"/>
+  <text x="660" y="788" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Chat orchestrator</text>
+  <text x="660" y="812" fill="#5F6B7A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" text-anchor="start">src/server/chat.ts</text>
+  <text x="660" y="836" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Plans MCP tools from the question</text>
+  <text x="660" y="856" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Streams tokens after tool results</text>
+  <rect x="1224" y="760" width="560" height="112" rx="8" fill="#FFFFFF" stroke="#545B64" stroke-width="1.4"/>
+  <text x="1244" y="788" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Run store + seed</text>
+  <text x="1244" y="812" fill="#5F6B7A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" text-anchor="start">src/server/store.ts  ·  seed.ts</text>
+  <text x="1244" y="836" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Eight synthetic iac-deepagent runs</text>
+  <text x="1244" y="856" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">JSONB documents in runs table</text>
+  <line x1="780" y1="896" x2="326" y2="936" stroke="#047857" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="553" cy="916" r="13" fill="#047857"/>
+  <text x="553" y="921" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">5</text>
+  <line x1="920" y1="896" x2="920" y2="936" stroke="#545B64" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="920" cy="916" r="13" fill="#BE123C"/>
+  <text x="920" y="921" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">6</text>
+  <line x1="1504" y1="896" x2="1504" y2="936" stroke="#545B64" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="1504" cy="916" r="13" fill="#545B64"/>
+  <text x="1504" y="921" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">7</text>
+  <rect x="32" y="940" width="1776" height="220" rx="10" fill="#FFFFFF" stroke="#545B64" stroke-width="2"/>
+  <rect x="32" y="940" width="1776" height="40" rx="10" fill="#232F3E" stroke="#232F3E" stroke-width="0"/>
+  <rect x="32" y="964" width="1776" height="16" rx="0" fill="#232F3E" stroke="#232F3E" stroke-width="0"/>
+  <text x="52" y="967" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">4   Provider abstraction and persistence</text>
+  <text x="1680" y="967" fill="#D5DBDB" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="end">src/server/mcp.ts  ·  src/lib/db.ts</text>
+  <rect x="56" y="1000" width="540" height="136" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="1.5"/>
+  <text x="76" y="1028" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Sample Data Provider</text>
+  <text x="76" y="1052" fill="#047857" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start">mockMcpClient  ·  provider: mock</text>
+  <text x="76" y="1076" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Eight MCP tools over seeded runs,</text>
+  <text x="76" y="1096" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">SLOs, incidents, and runbooks</text>
+  <text x="76" y="1116" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Used when MCP_GATEWAY_URL is unset</text>
+  <rect x="620" y="1000" width="600" height="136" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="2"/>
+  <text x="640" y="1028" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Live MCP Gateway Provider</text>
+  <text x="640" y="1052" fill="#BE123C" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start">createHttpMcpClient  ·  JSON-RPC 2.0</text>
+  <text x="640" y="1076" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">MCP_GATEWAY_URL  ·  8s timeout</text>
+  <text x="640" y="1096" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Authorization: Bearer MCP_GATEWAY_TOKEN</text>
+  <text x="640" y="1116" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Falls back to mock if tools/list fails</text>
+  <rect x="1244" y="1000" width="540" height="136" rx="8" fill="#E8F1FC" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="1264" y="1028" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Persistence</text>
+  <text x="1264" y="1052" fill="#1A73E8" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start">DATABASE_URL → Postgres pool</text>
+  <text x="1264" y="1076" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Unset locally → PGlite (.pglite)</text>
+  <text x="1264" y="1096" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">migrations/001_init.sql</text>
+  <text x="1264" y="1116" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Build runs scripts/migrate.mjs</text>
+  <line x1="920" y1="1160" x2="920" y2="1196" stroke="#545B64" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="920" cy="1178" r="13" fill="#BE123C"/>
+  <text x="920" y="1183" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">8</text>
+  <rect x="32" y="1200" width="1776" height="112" rx="10" fill="#F4F6F8" stroke="#545B64" stroke-width="2"/>
+  <text x="52" y="1232" fill="#16191F" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">5   External upstream (portfolio boundary)</text>
+  <rect x="56" y="1248" width="840" height="48" rx="8" fill="#FFFFFF" stroke="#545B64" stroke-width="1.3"/>
+  <text x="76" y="1278" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">iac-deepagent  ·  modeled by seeded run documents; no live agent RPC in this MVP</text>
+  <rect x="920" y="1248" width="864" height="48" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.5"/>
+  <text x="940" y="1278" fill="#BE123C" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">mcp-enterprise-gateway  ·  optional JSON-RPC via MCP_GATEWAY_URL + token</text>
+  <rect x="32" y="1332" width="1776" height="40" rx="6" fill="#FFFFFF" stroke="#D5DBDB" stroke-width="1"/>
+  <rect x="52" y="1344" width="16" height="16" rx="3" fill="#1A73E8"/>
+  <text x="76" y="1357" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Frontend / BFF</text>
+  <rect x="250" y="1344" width="16" height="16" rx="3" fill="#D97706"/>
+  <text x="274" y="1357" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">HITL approval</text>
+  <rect x="430" y="1344" width="16" height="16" rx="3" fill="#047857"/>
+  <text x="454" y="1357" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Streaming / mock MCP</text>
+  <rect x="680" y="1344" width="16" height="16" rx="3" fill="#BE123C"/>
+  <text x="704" y="1357" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Secret / token boundary</text>
+  <rect x="960" y="1344" width="16" height="16" rx="3" fill="#545B64"/>
+  <text x="984" y="1357" fill="#545B64" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Domain / persistence</text>
+  <text x="1688" y="1357" fill="#5F6B7A" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end">Numbered callouts map to README flows</text>
+</svg>
